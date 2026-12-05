@@ -8,6 +8,7 @@ import {
 } from "aws-cdk-lib/aws-iam";
 
 const gitHubRepoName = "jas7553/wizard-scorecard";
+const deployBranch = "main";
 
 export class DeploymentInfrastructureStack extends Stack {
   constructor(scope: Construct, id: string, props: StackProps) {
@@ -22,8 +23,9 @@ export class DeploymentInfrastructureStack extends Stack {
       assumedBy: new WebIdentityPrincipal(
         gitHubOidcProvider.attrArn,
         {
-          StringLike: {
-            "token.actions.githubusercontent.com:sub": `repo:${gitHubRepoName}:*`,
+          StringEquals: {
+            "token.actions.githubusercontent.com:sub": `repo:${gitHubRepoName}:ref:refs/heads/${deployBranch}`,
+            "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
           },
         },
       ),
@@ -38,7 +40,6 @@ export class DeploymentInfrastructureStack extends Stack {
       new PolicyStatement({
         actions: ["sts:AssumeRole"],
         resources: [
-          `arn:aws:iam::${Stack.of(this).account}:role/cdk-${bootstrapQualifier}-cfn-exec-role-${Stack.of(this).account}-${Stack.of(this).region}`,
           `arn:aws:iam::${Stack.of(this).account}:role/cdk-${bootstrapQualifier}-deploy-role-${Stack.of(this).account}-${Stack.of(this).region}`,
           `arn:aws:iam::${Stack.of(this).account}:role/cdk-${bootstrapQualifier}-file-publishing-role-${Stack.of(this).account}-${Stack.of(this).region}`,
           `arn:aws:iam::${Stack.of(this).account}:role/cdk-${bootstrapQualifier}-lookup-role-${Stack.of(this).account}-${Stack.of(this).region}`,
