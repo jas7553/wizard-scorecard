@@ -1,6 +1,6 @@
 import { Alert as ChakraAlert } from "@chakra-ui/react";
 import { CloseButton } from "./close-button";
-import React, { forwardRef } from "react";
+import React from "react";
 
 export interface AlertProps extends Omit<ChakraAlert.RootProps, "title"> {
   startElement?: React.ReactNode;
@@ -9,43 +9,43 @@ export interface AlertProps extends Omit<ChakraAlert.RootProps, "title"> {
   icon?: React.ReactElement;
   closable?: boolean;
   onClose?: () => void;
+  ref?: React.Ref<HTMLDivElement>;
 }
 
-export const Alert = forwardRef<HTMLDivElement, AlertProps>(
-  function Alert(props, ref) {
-    const {
-      title,
-      children,
-      icon,
-      closable,
-      onClose,
-      startElement,
-      endElement,
-      ...rest
-    } = props;
-    return (
-      <ChakraAlert.Root ref={ref} {...rest}>
-        {startElement || <ChakraAlert.Indicator>{icon}</ChakraAlert.Indicator>}
-        {children ? (
-          <ChakraAlert.Content>
-            <ChakraAlert.Title>{title}</ChakraAlert.Title>
-            <ChakraAlert.Description>{children}</ChakraAlert.Description>
-          </ChakraAlert.Content>
-        ) : (
-          <ChakraAlert.Title flex="1">{title}</ChakraAlert.Title>
-        )}
-        {endElement}
-        {closable && (
-          <CloseButton
-            size="sm"
-            pos="relative"
-            top="-2"
-            insetEnd="-2"
-            alignSelf="flex-start"
-            onClick={onClose}
-          />
-        )}
-      </ChakraAlert.Root>
-    );
-  },
-);
+export function Alert(props: AlertProps) {
+  const {
+    ref,
+    title,
+    children,
+    icon,
+    closable,
+    onClose,
+    startElement,
+    endElement,
+    ...rest
+  } = props;
+  return (
+    <ChakraAlert.Root ref={ref} {...rest}>
+      {startElement || <ChakraAlert.Indicator>{icon}</ChakraAlert.Indicator>}
+      {children ? (
+        <ChakraAlert.Content>
+          <ChakraAlert.Title>{title}</ChakraAlert.Title>
+          <ChakraAlert.Description>{children}</ChakraAlert.Description>
+        </ChakraAlert.Content>
+      ) : (
+        <ChakraAlert.Title flex="1">{title}</ChakraAlert.Title>
+      )}
+      {endElement}
+      {closable && (
+        <CloseButton
+          size="sm"
+          pos="relative"
+          top="-2"
+          insetEnd="-2"
+          alignSelf="flex-start"
+          onClick={onClose}
+        />
+      )}
+    </ChakraAlert.Root>
+  );
+}

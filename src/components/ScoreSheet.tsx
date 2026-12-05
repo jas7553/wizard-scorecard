@@ -26,8 +26,10 @@ export default function ScoreSheet() {
         </Table.Header>
         <Table.Body>
           {rounds.map((round, roundNumber) => (
+            // Rounds are only appended or popped, so the index is stable.
+            // eslint-disable-next-line @eslint-react/no-array-index-key
             <Table.Row key={roundNumber}>
-              <Table.Cell key={roundNumber}>{roundNumber + 1}</Table.Cell>
+              <Table.Cell>{roundNumber + 1}</Table.Cell>
               {Object.values(players).map((player) => (
                 <Table.Cell key={player.id} padding={"2"}>
                   <Grid templateColumns="auto 1fr">

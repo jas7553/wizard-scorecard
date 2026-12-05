@@ -29,7 +29,7 @@ export default function Game() {
   const dispatch = useDispatch<AppDispatch>();
 
   const [mode, setMode] = useState<Mode>(
-    getFromStorage(LocalStorageKeys.mode) || Mode.ShowSummary,
+    () => getFromStorage<Mode>(LocalStorageKeys.mode) ?? Mode.ShowSummary,
   );
   useEffect(
     () => localStorage.setItem(LocalStorageKeys.mode, JSON.stringify(mode)),
