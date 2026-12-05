@@ -1,5 +1,5 @@
 import { ChakraProvider } from "@chakra-ui/react";
-import { Box, Button, Heading, Stack, Text } from "@chakra-ui/react";
+import { Box } from "@chakra-ui/react";
 import { defaultSystem } from "@chakra-ui/react";
 import { configureStore } from "@reduxjs/toolkit";
 import React from "react";

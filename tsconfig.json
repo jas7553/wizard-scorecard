@@ -4,9 +4,10 @@
     "allowSyntheticDefaultImports": true,
     "jsx": "react",
     "lib": ["ES2019", "DOM"],
-    "module": "es6",
-    "moduleResolution": "node",
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "noImplicitAny": true,
+    "strict": false,
     "target": "ES2019",
     "types": ["@testing-library/jest-dom"],
     "esModuleInterop": true
