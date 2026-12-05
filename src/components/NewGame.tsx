@@ -116,7 +116,7 @@ export default function NewGame() {
               placeholder={"Add a new player"}
               ref={playerNameInputRef}
               value={playerNameInput}
-              onInput={(e: ChangeEvent<HTMLInputElement>) =>
+              onChange={(e: ChangeEvent<HTMLInputElement>) =>
                 setPlayerNameInput(e.target.value)
               }
               onKeyUp={(e) => {

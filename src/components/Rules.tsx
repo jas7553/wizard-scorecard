@@ -1,6 +1,5 @@
 import { Container, Heading, Text, VStack } from "@chakra-ui/react";
 import React from "react";
-import { LuChevronLeft } from "react-icons/lu";
 
 type Rule = {
   header: string;
