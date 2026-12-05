@@ -1,14 +1,17 @@
-import globals from "globals";
+import eslintReact from "@eslint-react/eslint-plugin";
 import pluginJs from "@eslint/js";
+import reactHooks from "eslint-plugin-react-hooks";
+import { defineConfig } from "eslint/config";
+import globals from "globals";
 import tseslint from "typescript-eslint";
-import pluginReactConfig from "eslint-plugin-react/configs/recommended.js";
 
-export default [
-  {
-    languageOptions: { globals: globals.browser },
-    settings: { react: { version: "detect" } },
-  },
-  pluginJs.configs.recommended,
-  ...tseslint.configs.recommended,
-  pluginReactConfig,
-];
+export default defineConfig({
+  files: ["**/*.{js,jsx,ts,tsx}"],
+  extends: [
+    pluginJs.configs.recommended,
+    tseslint.configs.recommended,
+    eslintReact.configs["recommended-typescript"],
+    reactHooks.configs.flat.recommended,
+  ],
+  languageOptions: { globals: globals.browser },
+});

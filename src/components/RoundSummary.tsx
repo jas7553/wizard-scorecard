@@ -19,7 +19,7 @@ export default function RoundSummary() {
               Object.entries(round).find((entry) => player.id === entry[0]),
             )
             .reduce(
-              (total, roundEntry) => total + (roundEntry[1].score || 0),
+              (total, roundEntry) => total + (roundEntry?.[1].score ?? 0),
               0,
             );
           return (

@@ -1,23 +1,31 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { v4 as uuidv4 } from "uuid";
 
 import { Player } from "../types";
 
 interface PlayerState {
-  dealerId?: string;
+  dealerId: string | null;
   players: Record<string, Player>;
 }
 
 export const createPlayer = (name: string): Player => {
   return {
     name,
-    id: uuidv4(),
+    id: crypto.randomUUID(),
   };
 };
 
 const initialState: PlayerState = {
-  dealerId: undefined,
+  dealerId: null,
   players: {},
+};
+
+const rotateDealer = (state: PlayerState, step: 1 | -1): string | null => {
+  const playerIds = Object.keys(state.players);
+  if (state.dealerId === null || playerIds.length === 0) {
+    return state.dealerId;
+  }
+  const n = playerIds.length;
+  return playerIds[(playerIds.indexOf(state.dealerId) + step + n) % n];
 };
 
 const slice = createSlice({
@@ -31,14 +39,10 @@ const slice = createSlice({
       state.dealerId = null;
     },
     advanceDealer: (state) => {
-      const playerIds = Object.keys(state.players);
-      state.dealerId =
-        playerIds[(playerIds.indexOf(state.dealerId) + 1) % playerIds.length];
+      state.dealerId = rotateDealer(state, 1);
     },
     unadvanceDealer: (state) => {
-      const playerIds = Object.keys(state.players);
-      state.dealerId =
-        playerIds[(playerIds.indexOf(state.dealerId) - 1) % playerIds.length];
+      state.dealerId = rotateDealer(state, -1);
     },
     setPlayers: (state, action: PayloadAction<Record<string, Player>>) => {
       state.players = action.payload;

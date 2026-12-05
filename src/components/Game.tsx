@@ -59,10 +59,9 @@ export default function Game() {
         onBack={() => {
           setPreviousTricks(
             Object.fromEntries(
-              Object.values(rounds[rounds.length - 2]).map((cell) => [
-                cell.player.id,
-                cell.got,
-              ]),
+              Object.values(rounds[rounds.length - 2]).flatMap((cell) =>
+                cell.got === undefined ? [] : [[cell.player.id, cell.got]],
+              ),
             ),
           );
           dispatch(unadvanceDealer());
@@ -80,10 +79,9 @@ export default function Game() {
         onBack={() => {
           setPreviousBets(
             Object.fromEntries(
-              Object.values(rounds[rounds.length - 1]).map((cell) => [
-                cell.player.id,
-                cell.bet,
-              ]),
+              Object.values(rounds[rounds.length - 1]).flatMap((cell) =>
+                cell.bet === undefined ? [] : [[cell.player.id, cell.bet]],
+              ),
             ),
           );
           dispatch(undoLastBets());
