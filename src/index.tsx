@@ -32,6 +32,9 @@ export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
 
 const container = document.getElementById("root");
+if (!container) {
+  throw new Error("Missing #root element");
+}
 const root = createRoot(container);
 root.render(
   <React.StrictMode>

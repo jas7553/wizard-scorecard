@@ -2,7 +2,6 @@ import React, { ChangeEvent, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import { useNavigate } from "react-router-dom";
-import { v4 as uuidv4 } from "uuid";
 
 import { AppDispatch, RootState } from "..";
 import { LuUsers } from "react-icons/lu";
@@ -35,7 +34,7 @@ import { LuUserPlus, LuTrash } from "react-icons/lu";
 
 const createPlayer = (name: string): Player => ({
   name,
-  id: uuidv4(),
+  id: crypto.randomUUID(),
 });
 
 enum GameValidity {
@@ -50,7 +49,7 @@ const playerCountMaximum = 6;
 
 export default function NewGame() {
   const [playerNameInput, setPlayerNameInput] = useState<string>("");
-  const playerNameInputRef = useRef(null);
+  const playerNameInputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
 
   const dealerId = useSelector((state: RootState) => state.players.dealerId);

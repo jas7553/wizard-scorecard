@@ -4,7 +4,7 @@ import Bet from "./Bet";
 import { Box, Grid, HStack } from "@chakra-ui/react";
 
 export default function Bets(props: {
-  dealerId: string;
+  dealerId: string | null;
   players: Record<string, Player>;
   maxBets: number;
   bets: Record<string, number>;

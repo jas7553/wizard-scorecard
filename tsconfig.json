@@ -6,8 +6,7 @@
     "lib": ["ES2019", "DOM"],
     "module": "esnext",
     "moduleResolution": "bundler",
-    "noImplicitAny": true,
-    "strict": false,
+    "strict": true,
     "target": "ES2019",
     "types": ["@testing-library/jest-dom"],
     "esModuleInterop": true

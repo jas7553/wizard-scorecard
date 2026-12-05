@@ -9,14 +9,12 @@
     "@emotion/styled": "^11.14.1",
     "@reduxjs/toolkit": "^2.16.0",
     "framer-motion": "^15.0.1",
-    "jshint": "^2.13.6",
     "next-themes": "^0.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
     "react-redux": "^9.3.1",
-    "react-router-dom": "^7.18.7",
-    "uuid": "^14.0.3"
+    "react-router-dom": "^7.18.7"
   },
   "scripts": {
     "build": "webpack --mode=production --config-node-env=production",
@@ -24,7 +22,7 @@
     "build:prod": "webpack --mode=production --config-node-env=production",
     "clean": "rm -rf node_modules package-lock.json build dist",
     "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css,scss,html}\"",
-    "lint": "eslint \"src/**/*.{js,jsx,ts,tsx,json,css,scss,html}\"",
+    "lint": "eslint src",
     "serve": "webpack serve",
     "test": "jest",
     "watch": "webpack --watch",
@@ -47,7 +45,8 @@
     ]
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
+    "@eslint-react/eslint-plugin": "^5.30.8",
+    "@eslint/js": "^10.0.1",
     "@jest/globals": "^30.5.2",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
@@ -55,8 +54,8 @@
     "@types/jest": "^30.0.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "eslint": "^9.39.5",
-    "eslint-plugin-react": "^7.37.5",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
     "html-webpack-plugin": "^5.6.8",
     "jest": "^30.5.2",

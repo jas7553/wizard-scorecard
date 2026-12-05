@@ -43,10 +43,11 @@ const scorecardSlice = createSlice({
       const round = state.rounds[state.rounds.length - 1];
       Object.values(round).forEach((cell) => {
         cell.got = action.payload[cell.player.id];
+        const got = action.payload[cell.player.id];
         cell.score =
-          cell.bet === action.payload[cell.player.id]
-            ? 20 + action.payload[cell.player.id] * 10
-            : -10 * action.payload[cell.player.id];
+          cell.bet === got
+            ? 20 + got * 10
+            : -10 * Math.abs((cell.bet ?? 0) - got);
       });
     },
     undoLastBets: (state) => {
